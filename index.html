@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Vanitha — Portfolio & Interactive Dashboard</title>
+  <meta name="description" content="Vanitha's interactive portfolio dashboard showcasing skills, projects, problem-solving stats, and GitHub activity in a responsive design." />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Mobile Menu Toggle -->
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+<!-- Mobile Menu Icon -->
+  <div class="menu-icon" id="menuIcon">&#9776;</div>
+  <!-- Sidebar Navigation -->
+  <div class="sidebar" >
+   <div class="close-btn" onclick="closeMenu()">✖</div>
+
+
+        <h2>Vanitha</h2>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#problem-solving">Problem Solving</a>
+        <a href="#project-languages">Project Languages</a>
+        <a href="#github-activity">GitHub Activity</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+  <!-- Main wrapper -->
+  <div class="main">
+
+    <!-- Hero / Title -->
+    <header class="hero">
+      <div class="hero-inner">
+  <h2>Interactive Dashboard</h2>
+  <p>Explore my coding journey with real-time stats, visual insights, and project breakdowns — all in one place.</p>
+</div>
+
+    </header>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="section">
+      <div class="container">
+        <div class="counters">
+          <div class="counter">
+            <div class="counter-value" id="totalProblems">0</div>
+            <div class="counter-label">Total Problems</div>
+          </div>
+          <div class="counter">
+            <div class="counter-value" id="totalProjects">0</div>
+            <div class="counter-label">Projects</div>
+          </div>
+          <div class="counter">
+            <div class="counter-value" id="totalCommits">0</div>
+            <div class="counter-label">Commits</div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="card">
+            <h3>Platform-wise Problem Solving</h3>
+            <canvas id="barChart"></canvas>
+          </div>
+
+          <div class="card">
+            <h3>Project Language Breakdown (combined)</h3>
+            <canvas id="pieChart"></canvas>
+          </div>
+
+          <div class="card wide">
+            <h3>GitHub Activity (sample weekly/monthly trend)</h3>
+            <canvas id="lineChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+<!--problem solving -->
+    <section id="problem-solving" class="section small">
+  <div class="container">
+    <h3>Problem Solving</h3>
+    <p>Explore my coding profiles:</p>
+    <ul class="coding-profiles">
+      <li><strong>LeetCode:</strong> <a href="https://leetcode.com/u/VanithaCoder" target="_blank" class="profile-link">Visit Profile</a></li>
+      <li><strong>GeeksforGeeks:</strong> <a href="https://www.geeksforgeeks.org/user/jvanitnb05" target="_blank" class="profile-link">Visit Profile</a></li>
+      <li><strong>CodeChef:</strong> <a href="https://www.codechef.com/users/vanitha_coder" target="_blank" class="profile-link">Visit Profile</a></li>
+      <li><strong>Code360:</strong> <a href="https://www.naukri.com/code360/profile/d9f46f58-fa18-4900-8c6d-92987cb8f04f" target="_blank" class="profile-link">Visit Profile</a></li>
+    </ul>
+  </div>
+</section>
+
+
+    <!-- Languages (anchor target) -->
+<section id="languages" class="section small">
+  <div class="container">
+    <h3>Project Languages</h3>
+    <p>Explore my projects and see their tech stack:</p>
+    <ul class="project-list">
+      <li>
+        <strong>Media Uploader (Django)</strong> —
+        <a href="https://github.com/Vanitha-github17/Django-Project" target="_blank">View on GitHub</a>
+       
+      </li>
+      <li>
+        <strong>Weather App</strong> —
+        <a href="https://github.com/Vanitha-github17/weatherapp" target="_blank">View on GitHub</a>
+        
+      </li>
+      <li>
+        <strong>Password Generator</strong> —
+        <a href="https://github.com/Vanitha-github17/password-generator" target="_blank">View on GitHub</a>
+        
+      </li>
+      <li>
+        <strong>Resume</strong> —
+        <a href="https://github.com/Vanitha-github17/Resume" target="_blank">View on GitHub</a>
+        
+      </li>
+      <li>
+        <strong>Portfolio</strong> —
+        <a href="https://github.com/Vanitha-github17/vanitha-portfolio" target="_blank">View on GitHub</a>
+        
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+    <section id="github-activity" class="section small">
+  <div class="container">
+    <h3>Activity Over Time</h3>
+    <div class="timeline">
+      <div class="timeline-event" data-text="Solved 15 problems on LeetCode">
+        <span class="dot"></span>
+        <p class="date">Jan 2025</p>
+      </div>
+      <div class="timeline-event" data-text="Pushed 10 commits to GitHub">
+        <span class="dot"></span>
+        <p class="date">Feb 2025</p>
+      </div>
+      <div class="timeline-event" data-text="Built Weather App project">
+        <span class="dot"></span>
+        <p class="date">Mar 2025</p>
+      </div>
+      <div class="timeline-event" data-text="Solved 50 problems across platforms">
+        <span class="dot"></span>
+        <p class="date">Apr 2025</p>
+      </div>
+      <div class="timeline-event" data-text="Launched Portfolio Dashboard">
+        <span class="dot"></span>
+        <p class="date">May 2025</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Contact -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <h3>Any queries? Contact me</h3>
+        <p>Email: <a href="mailto:jvanitha788@gmail.com">jvanitha788@gmail.com</a></p>
+        <p>GitHub: <a href="https://github.com/Vanitha-github17" target="_blank">github.com/Vanitha-github17</a></p>
+      </div>
+    </section>
+
+  </div>
+  <button id="theme-toggle" class="btn btn-outline-light">🌙</button>
+
+
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html> this is my html

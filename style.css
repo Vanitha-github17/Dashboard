@@ -1,0 +1,390 @@
+/* ---------- Reset & base ---------- */
+:root{
+  --bg:#0b0b0b;
+  --card:#111214;
+  --muted:#9aa3ad;
+  --accent:#4fc3f7;
+  --accent2:#ffd166;
+  --glass: rgba(255,255,255,0.03);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:#f5f7fa;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-y:scroll;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;   /* Always visible */
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 100vh;
+    background-color: #111827;
+    color: #fff;
+    padding-top: 20px;
+    z-index: 1000;
+}
+.brand{
+  margin:0;
+  font-size:20px;
+  font-weight:700;
+  color:var(--accent2);
+}
+.nav-links{
+  margin-top:18px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.nav-link{
+  color:var(--muted);
+  text-decoration:none;
+  padding:8px 10px;
+  border-radius:6px;
+  display:inline-block;
+}
+.nav-link:hover{ background: rgba(255,255,255,0.02); color:#fff; transform:translateX(4px)}
+.theme-btn{
+  margin-top:18px;
+  width:100%;
+  padding:8px;
+  border-radius:8px;
+  border:0;
+  background:linear-gradient(90deg,var(--accent),#7de0ff 100%);
+  color:#0b0b0b;
+  cursor:pointer;
+  font-weight:600;
+}
+
+/* Main layout */
+.main{ margin-left:240px; min-height:100vh; position:relative; z-index:10;}
+
+/* Hero */
+.hero{ padding:48px 24px 12px 24px; }
+.hero-inner h2{ margin:0; font-size:26px; color:#fff; }
+.hero-inner p{ margin:8px 0 0; color:var(--muted) }
+
+/* Section & container */
+.section{ padding:36px 24px; }
+.container{ max-width:1100px; margin:0 auto; }
+
+/* Counters */
+.counters{ display:flex; gap:18px; justify-content:center; flex-wrap:wrap; margin-bottom:28px; }
+.counter{ background:var(--card); padding:18px 22px; border-radius:10px; min-width:150px; text-align:center; box-shadow:0 6px 18px rgba(2,6,23,0.6); }
+.counter-value{ font-size:22px; font-weight:700; color:var(--accent2); }
+.counter-label{ font-size:13px; color:var(--muted); margin-top:6px; }
+
+/* Charts grid */
+.charts-grid{ display:grid; grid-template-columns: repeat(12,1fr); gap:18px; align-items:start; }
+.card{ grid-column: span 6; background:var(--card); padding:18px; border-radius:10px; box-shadow:0 6px 18px rgba(2,6,23,0.6); }
+.card.wide{ grid-column: span 12; }
+.card h3{ margin:0 0 8px 0; font-size:16px; color:#fff;}
+.card canvas{ width:100% !important; height:300px !important; }
+
+/* smaller sections */
+.small{ padding-top:18px; padding-bottom:18px; background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent); border-top:1px solid rgba(255,255,255,0.02); }
+
+/* contact */
+.contact-section a{ color:var(--accent); text-decoration:none; }
+.contact-section a:hover{ text-decoration:underline; }
+
+/* fade-in */
+.fade { opacity:0; transform:translateY(14px); transition:all .7s cubic-bezier(.2,.9,.2,1); }
+.fade.visible{ opacity:1; transform:translateY(0); }
+
+/* Responsive */
+@media (max-width:1000px){
+  .card{ grid-column: span 12; }
+  .charts-grid{ gap:14px; }
+  .counter{ min-width:120px; }
+  .main{ margin-left:84px; }
+  .brand{ font-size:14px; }
+  .sidebar.active.nav-link{ display: block;}  /* compact view; you can style an icon menu if needed */
+}
+
+/* Light mode variables (will be toggled by JS by adding .light-mode to body) */
+body.light-mode{
+  --bg:#f7fbff;
+  --card:#ffffff;
+  --muted:#556b77;
+  --accent:#175adb;
+  --accent2:#ff9f1c;
+  color:#122;
+}
+body.light-mode .sidebar{ background:#f3f6fb; border-right:1px solid rgba(0,0,0,0.04)}
+/* problrm solving*/
+.coding-profiles {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.coding-profiles li {
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.profile-link {
+  color: #00e6e6;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.profile-link:hover {
+  color: #ff66ff;
+  text-shadow: 0 0 6px #ff66ff;
+}
+/* languges */
+.project-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.project-links li {
+  margin-bottom: 15px;
+  padding: 10px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 5px;
+  transition: background 0.3s ease;
+}
+
+.project-links li:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.project-links a {
+  color: #4fc3f7;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.project-links a:hover {
+  text-decoration: underline;
+}
+/* Timeline container */
+.timeline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  margin: 40px auto;
+  width: 100%;
+  max-width: 900px;
+  padding: 20px 0;
+}
+
+/* Connecting line */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(to right, #6a11cb, #2575fc);
+  z-index: 0;
+}
+
+/* Timeline event */
+.timeline-event {
+  position: relative;
+  text-align: center;
+  cursor: pointer;
+  z-index: 1;
+}
+
+/* Dots */
+.timeline-event .dot {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border: 4px solid #2575fc;
+  border-radius: 50%;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+/* Hover effects */
+.timeline-event:hover .dot {
+  background: #6a11cb;
+  transform: scale(1.3);
+}
+
+/* Date labels */
+.timeline-event .date {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #444;
+}
+
+/* Tooltip */
+.timeline-event::after {
+  content: attr(data-text);
+  position: absolute;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  padding: 8px 12px;
+  background: #2575fc;
+  color: white;
+  white-space: nowrap;
+  font-size: 13px;
+  border-radius: 6px;
+  transition: transform 0.3s ease;
+  opacity: 0;
+}
+
+/* Show tooltip on hover */
+.timeline-event:hover::after {
+  transform: translateX(-50%) scale(1);
+  opacity: 1;
+}
+
+/* Small screen adjustments */
+@media (max-width: 768px) {
+  .timeline {
+    flex-direction: column;
+  }
+  .timeline::before {
+    height: 100%;
+    width: 4px;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+  }
+  .timeline-event {
+    margin: 30px 0;
+  }
+}
+/** main content **/
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: black;
+  color: white;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background-color: black;
+  color: white;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding: 20px;
+  transition: transform 0.3s ease-in-out;
+}
+
+.sidebar .brand {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+
+.nav-links {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-link {
+  color: white;
+  text-decoration: none;
+  padding: 10px 0;
+}
+
+.nav-link:hover {
+  text-decoration: underline;
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 240px; /* same width as sidebar */
+    padding: 20px;
+    background-color: #000; /* to match theme */
+    min-height: 100vh;
+}
+/* Sidebar links */
+.sidebar a {
+    display: block;
+    padding: 12px 20px;
+    color: #fff;
+    text-decoration: none;
+}
+.sidebar a:hover {
+    background-color: #1f2937;
+}
+/* Mobile menu toggle button */
+.menu-toggle {
+  display: none;
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  font-size: 28px;
+  cursor: pointer;
+  color: white; /* White icon on black background */
+  z-index: 1000;
+}
+
+/*** close button **/
+.close-btn {
+  color: white;
+  font-size: 22px;
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  cursor: pointer;
+  display: none; /* hidden by default */
+}
+.sidebar.open .close-btn {
+  display: block; /* show only when menu is open */
+}
+/*** Dark Theme**/
+/* Default (Dark Theme) */
+:root {
+  --bg: #0b0b0b;
+  --text: #f5f7fa;
+  --card: #111214;
+  --accent: #4fc3f7;
+  --accent2: #ffd166;
+}
+
+/* Light Theme */
+
+
+/* Apply variables */
+
+
+/* Sidebar + elements */
+.sidebar {
+  background: var(--card);
+}
+.nav-link {
+  color: var(--text);
+}
+.nav-link:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+/* === Light Mode Variables === */
+body.light-mode {
+  --bg: #f7fbff;
+  --card: #ffffff;
+  --muted: #556b77;
+  --accent: #175adb;
+  --accent2: #ff9f1c;
+  color: #122;
+}
+
+body.light-mode .sidebar {
+  background: #f3f6fb;
+  border-right: 1px solid rgba(0, 0, 0, 0.04);
+}
